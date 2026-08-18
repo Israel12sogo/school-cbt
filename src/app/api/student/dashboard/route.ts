@@ -4,8 +4,7 @@ import { getStudentResults, listActiveExamsForStudent } from "@/lib/services";
 
 export async function GET() {
   try {
-    const user = await getCurrentUser();
-    requireRole(user, "student");
+    const user = requireRole(await getCurrentUser(), "student");
     const exams = await listActiveExamsForStudent(user.id);
     const results = await getStudentResults(user.id);
     return NextResponse.json({ exams, results });

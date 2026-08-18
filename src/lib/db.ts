@@ -1,4 +1,9 @@
-import { createClient, type Client, type ResultSet } from "@libsql/client";
+import {
+  createClient,
+  type Client,
+  type ResultSet,
+  type InValue,
+} from "@libsql/client";
 import path from "path";
 import fs from "fs";
 
@@ -116,14 +121,14 @@ function rowToObject<T>(row: Record<string, unknown>): T {
   return obj as T;
 }
 
-export async function execute(sql: string, args: unknown[] = []) {
+export async function execute(sql: string, args: InValue[] = []) {
   await ensureSchema();
   return getClient().execute({ sql, args });
 }
 
 export async function queryOne<T>(
   sql: string,
-  args: unknown[] = []
+  args: InValue[] = []
 ): Promise<T | undefined> {
   const result = await execute(sql, args);
   if (result.rows.length === 0) return undefined;
@@ -132,7 +137,7 @@ export async function queryOne<T>(
 
 export async function queryAll<T>(
   sql: string,
-  args: unknown[] = []
+  args: InValue[] = []
 ): Promise<T[]> {
   const result = await execute(sql, args);
   return result.rows.map((row) =>

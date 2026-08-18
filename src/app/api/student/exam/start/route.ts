@@ -4,8 +4,7 @@ import { startExamSession } from "@/lib/services";
 
 export async function POST(request: NextRequest) {
   try {
-    const user = await getCurrentUser();
-    requireRole(user, "student");
+    const user = requireRole(await getCurrentUser(), "student");
     const { examId } = await request.json();
 
     if (!examId) {
