@@ -13,8 +13,7 @@ export async function GET(
   { params }: { params: Promise<{ sessionId: string }> }
 ) {
   try {
-    const user = await getCurrentUser();
-    requireRole(user, "student");
+    const user = requireRole(await getCurrentUser(), "student");
     const { sessionId } = await params;
     const id = parseInt(sessionId, 10);
 
@@ -58,8 +57,7 @@ export async function PUT(
   { params }: { params: Promise<{ sessionId: string }> }
 ) {
   try {
-    const user = await getCurrentUser();
-    requireRole(user, "student");
+    const user = requireRole(await getCurrentUser(), "student");
     const { sessionId } = await params;
     const id = parseInt(sessionId, 10);
     const body = await request.json();
